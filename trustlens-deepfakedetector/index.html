@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustLens - Deepfake Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🔍 TrustLens</h1>
+                <p class="tagline">Deepfake Detection System</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                <li><a href="#" class="nav-link" data-page="history">History</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h2>Upload Media for Analysis</h2>
+                    <p>Upload an image or video to detect if it's real or deepfake</p>
+                </div>
+
+                <!-- Upload Form -->
+                <div class="upload-section">
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-text">Click to upload or drag and drop</p>
+                        <p class="upload-subtext">Supports: JPG, PNG, MP4, AVI (Max 50MB)</p>
+                        <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+                    </div>
+                    
+                    <div class="file-preview" id="filePreview" style="display: none;">
+                        <div class="preview-header">
+                            <span class="file-name" id="fileName"></span>
+                            <button class="remove-btn" id="removeFile">✕</button>
+                        </div>
+                        <div class="preview-content" id="previewContent"></div>
+                    </div>
+
+                    <button class="btn btn-primary" id="analyzeBtn" disabled>
+                        <span class="btn-text">Analyze</span>
+                        <span class="btn-loader" style="display: none;">🔄 Analyzing...</span>
+                    </button>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <div class="results-card">
+                        <div class="result-header">
+                            <h3>Analysis Results</h3>
+                        </div>
+                        <div class="result-body">
+                            <div class="result-item">
+                                <span class="result-label">Status:</span>
+                                <span class="result-value" id="resultStatus"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Confidence:</span>
+                                <span class="result-value" id="resultConfidence"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">File:</span>
+                                <span class="result-value" id="resultFile"></span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Messages -->
+                <div class="alert" id="alertBox" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about-page" class="page">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h2>About TrustLens</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3>🎯 Project Overview</h3>
+                        <p>
+                            TrustLens is a deepfake detection system designed to help users identify 
+                            manipulated media content. In today's digital age, deepfake technology poses 
+                            significant challenges to information authenticity and trust. This application 
+                            aims to combat misinformation by providing an accessible tool to analyze images 
+                            and videos for signs of manipulation.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>🔬 How It Works</h3>
+                        <p>
+                            The system employs advanced machine learning algorithms to analyze uploaded media files. 
+                            It examines various aspects of the content including pixel patterns, metadata, 
+                            facial feature consistency, and temporal coherence in videos. The AI model provides 
+                            a confidence score indicating the likelihood of the media being authentic or manipulated.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>✨ Key Features</h3>
+                        <ul class="feature-list">
+                            <li>📸 Support for both images and videos</li>
+                            <li>🤖 AI-powered detection algorithms</li>
+                            <li>📊 Detailed confidence scoring</li>
+                            <li>📝 Analysis history tracking</li>
+                            <li>⚡ Fast processing times</li>
+                            <li>🔒 Secure file handling</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>🎓 Project Information</h3>
+                        <div class="project-info">
+                            <p><strong>Developer:</strong> Augustya Verma</p>
+                            <p><strong>Department:</strong> Computer Science &amp; Engineering</p>
+                            <p><strong>Institution:</strong> Usha Martin University</p>
+                            <p><strong>Project Type:</strong> Final Year Project</p>
+                            <p><strong>Year:</strong> 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>⚠️ Disclaimer</h3>
+                        <p>
+                            This is an educational project developed for academic purposes. While the system 
+                            provides detection capabilities, results should be interpreted as indicative rather 
+                            than definitive. For critical verification needs, please consult professional 
+                            forensic analysis services.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div id="history-page" class="page">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h2>Analysis History</h2>
+                    <p>Previous detection results</p>
+                </div>
+                <div class="history-content">
+                    <div class="history-controls">
+                        <button class="btn btn-secondary" id="clearHistoryBtn">Clear History</button>
+                        <span class="history-count" id="historyCount">0 records</span>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state">
+                            <div class="empty-icon">📋</div>
+                            <p>No analysis history yet</p>
+                            <p class="empty-subtext">Upload and analyze files to see results here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Created by <strong>Augustya Verma</strong> | CSE Dept | Usha Martin University</p>
+            <p class="footer-subtext">Final Year Project - 2025</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
